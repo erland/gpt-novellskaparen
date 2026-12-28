@@ -1,17 +1,18 @@
 schema_version: 1
 reference: canonical_contract
 registered_runtimes:
-  - chatgpt_chat
-  - claude_skills
-  - claude_project
-  - opencode
-  - openai_plugin
+- chatgpt_chat
+- claude_skills
+- claude_project
+- opencode
+- openai_plugin
+- claude_plugin
 compared_categories:
-  - behavior
-  - capability
-  - artifact
-  - workspace_state
-  - tool
+- behavior
+- capability
+- artifact
+- workspace_state
+- tool
 runtimes:
   chatgpt_chat:
     suitability: ready
@@ -28,6 +29,9 @@ runtimes:
   openai_plugin:
     suitability: reduced
     active: true
+  claude_plugin:
+    suitability: reduced
+    active: true
 notes:
-  - Alla fem formaten byggs; aktiv betyder byggmål, inte verifierad värdplattform.
-  - Plugin och OpenCode är valfria för kärnuppgiften men paketeras.
+- Samtliga sex format är aktiva byggmål, inte verifierade värdplattformar.
+- Inga runtime-skript krävs; verkliga värdtester och modelltester återstår.

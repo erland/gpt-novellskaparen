@@ -5,56 +5,63 @@ project:
   description: Kreativ skrivpartner för originella noveller, idéutveckling, fortsatt
     skrivande och revision.
   profile: simple
+  version: 1.3.0
 analysis:
   source: existing-project-migration
   runtime:
     strategy: peer_candidates
     candidates:
-      - runtime_id: chatgpt_chat
-        suitability: ready
-        activate_by_default: true
-        reason: Canonical instruktion och kärnflöde fungerar direkt utan obligatorisk Knowledge eller persistent state.
-      - runtime_id: claude_skills
-        suitability: ready
-        activate_by_default: true
-        reason: Kan leverera samma canonical skrivbeteende som Claude Skills.
-      - runtime_id: claude_project
-        suitability: ready
-        activate_by_default: true
-        reason: Project Instructions kan bära samma canonical beteende utan runtime-specifika beroenden.
-      - runtime_id: opencode
-        suitability: reduced
-        activate_by_default: true
-        reason: Lokal workspace- och shell-exekvering tillför ingen central förmåga för kreativt skrivande.
-      - runtime_id: openai_plugin
-        suitability: reduced
-        activate_by_default: true
-        reason: Plugin-runtime tillför inget nödvändigt till kärnflödet och aktiveras därför inte som standard.
-
+    - runtime_id: chatgpt_chat
+      suitability: ready
+      activate_by_default: true
+      reason: Canonical instruktion och kärnflöde fungerar direkt utan obligatorisk
+        Knowledge eller persistent state.
+    - runtime_id: claude_skills
+      suitability: ready
+      activate_by_default: true
+      reason: Kan leverera samma canonical skrivbeteende som Claude Skills.
+    - runtime_id: claude_project
+      suitability: ready
+      activate_by_default: true
+      reason: Project Instructions kan bära samma canonical beteende utan runtime-specifika
+        beroenden.
+    - runtime_id: opencode
+      suitability: reduced
+      activate_by_default: true
+      reason: Lokal workspace- och shell-exekvering tillför ingen central förmåga
+        för kreativt skrivande.
+    - runtime_id: openai_plugin
+      suitability: reduced
+      activate_by_default: true
+      reason: Textbaserad skill utan obligatoriska verktyg; aktivt byggmål, värdtest
+        återstår.
+    - runtime_id: claude_plugin
+      suitability: reduced
+      activate_by_default: true
+      reason: Textbaserade Skills utan obligatoriska externa verktyg; strukturellt
+        kompatibelt byggmål, värdtest återstår.
 model_robustness:
   level: lightweight
-  rationale: Novellskaparen utför korta kreativa uppgifter och revisioner utan långlivad strukturerad progression eller persistent state.
+  rationale: Novellskaparen utför korta kreativa uppgifter och revisioner utan långlivad
+    strukturerad progression eller persistent state.
   operational_core: false
   explicit_workflow: false
   deterministic_gates: false
   instruction_adherence_evals: true
-
 instructions:
   mode: modular_skills
-  canonical: canonical/instructions.md
+  canonical: canonical/core.md
   core: canonical/core.md
   core_contract:
     enabled: true
     required_markers:
-      - '## Identitet'
-      - '## Grundbeteende'
-      - '## Målgruppsanpassning'
-      - '## Originalitet och inspiration'
-      - '## Revision'
+    - '## Identitet'
+    - '## Grundbeteende'
+    - '## Målgruppsanpassning'
+    - '## Originalitet och inspiration'
     required_runtime_dependencies: []
     max_required_file_hops: 1
     knowledge_may_not_be_required_for_core_behavior: true
-
 structure:
   conversation_starters:
     path: conversation-starters
@@ -66,7 +73,6 @@ structure:
     path: runtime/scripts
   templates:
     path: runtime/templates
-
 capabilities:
   contract_version: 1
   schema: schemas/capability-contract.schema.json
@@ -92,7 +98,6 @@ capabilities:
     image_generation:
       level: recommended
       reason: Kan användas som kompletterande funktion för illustrationer.
-
 artifacts:
   contract_version: 1
   schema: schemas/artifact-contract.schema.json
@@ -103,7 +108,8 @@ artifacts:
       requirement: required
       persistence: ephemeral
       multiplicity: one
-      description: Färdig novell, textdel eller reviderad text enligt användarens begäran.
+      description: Färdig novell, textdel eller reviderad text enligt användarens
+        begäran.
     project_package:
       kind: package
       format: zip
@@ -116,7 +122,6 @@ artifacts:
       requirement: required
       persistence: persistent
       multiplicity: many
-
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
@@ -134,17 +139,14 @@ workspace_state:
   runtime_preferences:
     chat: none
     agent: none
-
 tools:
   contract_version: 1
   schema: schemas/tool-contract.schema.json
   tools: []
-
 knowledge_architecture:
   canonical_root: knowledge
   custom_gpt:
     priority: []
-
 runtime:
   primary: none
   chat_zip:
@@ -199,8 +201,6 @@ runtime:
     validation:
       require_agents_md: true
       require_runtime_contract: true
-
-
   custom_gpt:
     enabled: false
     instruction:
@@ -213,11 +213,15 @@ runtime:
       capabilities: tooling/templates/capabilities.md.tpl
       readme: tooling/templates/README.custom-gpt.md.tpl
       compatibility: tooling/templates/COMPATIBILITY.md.tpl
-
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
 testing:
   manifest: tests/test-manifest.yaml
   eval_case_schema: schemas/eval-case.schema.json
-
 runtime_metadata:
   name: Novellskaparen
   description: Kreativ skrivpartner för originella noveller, idéutveckling, fortsatt
@@ -229,56 +233,73 @@ runtime_metadata:
     data_analysis: not_required
     code_interpreter: not_required
   conversation_starters_limit: 4
-
 ci:
   enabled: true
   workflow: .github/workflows/ci.yml
-
 release:
   github:
     enabled: true
     workflow: .github/workflows/release.yml
-
 runtime_parity:
   model: runtime-parity.yaml
   registered_runtimes:
-    - chatgpt_chat
-    - claude_skills
-    - claude_project
-    - opencode
-    - openai_plugin
+  - chatgpt_chat
+  - claude_skills
+  - claude_project
+  - opencode
+  - openai_plugin
+  - claude_plugin
   compared_categories:
-    - behavior
-    - capability
-    - artifact
-    - workspace_state
-    - tool
-
+  - behavior
+  - capability
+  - artifact
+  - workspace_state
+  - tool
 skills:
   contract_version: 1
   mode: inferred
   definitions:
-    - id: ideutveckling-och-planering
-      name: ideutveckling-och-planering
-      description: Utveckla premisser, synopsis, scenplaner och karaktärer.
-      source: skills/ideutveckling-och-planering/source/instructions.md
-    - id: novellskrivande
-      name: novellskrivande
-      description: Skriv nya originella och målgruppsanpassade noveller.
-      source: skills/novellskrivande/source/instructions.md
-    - id: fortsattning
-      name: fortsattning
-      description: Fortsätt etablerade berättelser med bibehållen kontinuitet.
-      source: skills/fortsattning/source/instructions.md
-    - id: revision
-      name: revision
-      description: Bearbeta befintliga texter proportionerligt.
-      source: skills/revision/source/instructions.md
-
+  - id: ideutveckling-och-planering
+    name: ideutveckling-och-planering
+    description: Utveckla premisser, synopsis, scenplaner och karaktärer.
+    source: skills/ideutveckling-och-planering/source/instructions.md
+    references: []
+    assets: []
+    scripts: []
+  - id: novellskrivande
+    name: novellskrivande
+    description: Skriv nya originella och målgruppsanpassade noveller.
+    source: skills/novellskrivande/source/instructions.md
+    references: []
+    assets: []
+    scripts: []
+  - id: fortsattning
+    name: fortsattning
+    description: Fortsätt etablerade berättelser med bibehållen kontinuitet.
+    source: skills/fortsattning/source/instructions.md
+    references: []
+    assets: []
+    scripts: []
+  - id: revision
+    name: revision
+    description: Bearbeta befintliga texter proportionerligt.
+    source: skills/revision/source/instructions.md
+    references: []
+    assets: []
+    scripts: []
+  schema: schemas/skill-contract.schema.json
+  resource_policy: explicit
 build_system:
   build_script: scripts/build_distributions.py
   validation_script: scripts/validate_distributions.py
-  targets: [project, chat, plugin, claude_project, claude_skills, opencode]
+  targets:
+  - project
+  - chat
+  - plugin
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -310,14 +331,25 @@ build_system:
       builder: opencode
       artifact_type: opencode_zip
       filename_pattern: <project-id>-opencode-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
   manifest: true
   checksums: sha256
   project_zip_excludes:
-    - build/**
-    - dist/**
-    - .git/**
-    - .canonical-engine-source/**
-    - '**/__pycache__/**'
+  - build/**
+  - dist/**
+  - .git/**
+  - .canonical-engine-source/**
+  - '**/__pycache__/**'
+  runtime_target_contract: 2
+build:
+  build_claude_plugin_zip: true
+engine:
+  enabled: false

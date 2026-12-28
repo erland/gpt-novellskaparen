@@ -1,0 +1,835 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "migration-copy"
+  },
+  "custom_gpt_retirement": {
+    "result": "no_changes",
+    "previously_enabled": false,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Previously enabled runtimes require independent parity review",
+      "Canonical instructions missing from expected modern source path"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/KNOWLEDGE.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/compile_canonical_skills.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/validate_distributions.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "not_applicable"
+  },
+  "apply": {
+    "result": "no_changes"
+  },
+  "engine_migration": {
+    "engine_required": false,
+    "engine_status": "not_required_build_only_scripts",
+    "engine_candidates": [
+      "scripts/compile_canonical_skills.py",
+      "scripts/project_hygiene.py",
+      "tests/test_modular_distribution_archives.py",
+      "tests/test_project.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "needs_rebuild_and_host_verification",
+    "runtime_parity_status": "unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Run actual host/model tests before release approval."
+    ]
+  },
+  "canonical_build_upgrade": {
+    "status": "built_pending_host_acceptance",
+    "stage": "canonical_distribution_build",
+    "runtime_target_upgrade": {
+      "status": "upgraded",
+      "runtime_target_contract": 2,
+      "analysis_review_required": false
+    },
+    "archives": [
+      "novellskaparen-chat-1.3.0.zip",
+      "novellskaparen-claude-plugin-1.3.0.zip",
+      "novellskaparen-claude-project-1.3.0.zip",
+      "novellskaparen-claude-skills-1.3.0.zip",
+      "novellskaparen-opencode-1.3.0.zip",
+      "novellskaparen-plugin-1.3.0.zip",
+      "novellskaparen-project-1.3.0.zip"
+    ],
+    "artifacts": {
+      "status": "verified_build_only",
+      "plugin": "structurally_verified",
+      "plugin_skills": [
+        "skills/fortsattning/SKILL.md",
+        "skills/ideutveckling-och-planering/SKILL.md",
+        "skills/novellskrivande/SKILL.md",
+        "skills/revision/SKILL.md"
+      ],
+      "engine_archive": null
+    },
+    "plugin_repair": {
+      "status": "already_declared",
+      "skill_count": 4
+    },
+    "engine_recovery": {
+      "status": "not_required_or_not_proven"
+    },
+    "runtime_parity_status": "structural_build_only",
+    "release_ready": false
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "d102e7ae25320201354fe9df3d895b6b6d3236a5f3bfd46af04933419b365754",
+        "size": 3265,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "b398c354defe0f967362668dd6f4734934fdebf75b5a1e4a8e8f1ff9c1147df1",
+        "size": 4477,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "70258c727185a28e2c6e6c0c34419a23b621c1b607440efaf853226a04016441",
+        "size": 57,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "ed30cb53794567863d73a39c5dc3f1ceaf2c00cc22f6a42ed545b77780bb1cc2",
+        "size": 1709,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "6b0e70d64ead0a2467e607db78a223413e90d9d404ce33b3f23efd6ecead45f7",
+        "size": 2327,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "41455d3c9c75895a61a89c1451ff95f19c45d465753b2191eb815f99e01cdccc",
+        "size": 1797,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/assembly.json",
+        "sha256": "4020d6fb68c45a21bf6e77afae2d46a55734e539e77173d00fc70c8af8965a52",
+        "size": 1646,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "canonical/core.md",
+        "sha256": "1f8c96fc90b62687736433616f90113c02a96c7b5e8b70de8dbf22735158bdb5",
+        "size": 5814,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/instructions.md",
+        "sha256": "ad6fad0b0e35f2fb5d5eca0e51064364455fa960392dadc22f2330d3c0924fab",
+        "size": 8356,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "conversation-starters/starters.md",
+        "sha256": "680ec7f70e1c55a98ad6ed04b3db2dfedef3da6c728afc0d43ef085fde9020e8",
+        "size": 380,
+        "candidate_roles": []
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "fde138adc90cfb7924536b58071e60083c9ff75bc8016a9f44a35c5a685b6869",
+        "size": 13280,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-to-gpt-byggaren-1.6.13.md",
+        "sha256": "20f92b917b2259be6dc594e6ba44b9bab6a73b4cb8d583598bf1bc446b4c0b52",
+        "size": 5358,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/skills/skill-decomposition-1.6.16.md",
+        "sha256": "aa0aab03519c6a067804f0d2e77c421107383fc20558bce4c6980a013dcab294",
+        "size": 1466,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/skills/skill-decomposition.md",
+        "sha256": "c0be8d80eab58ce59551836a660027fc23e2e89832a6d7378272493e41ad4d70",
+        "size": 1002,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "9180246116621dfedf6940ecfea229c893a44b8966028c7dc06e82e1cf25cf95",
+        "size": 9771,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/KNOWLEDGE.md",
+        "sha256": "094bd2d6177b56e06472b2d0dada485241bbab39deeef9726706a855654105f1",
+        "size": 279,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "de720e8ea31dc83ea1106da4e3d8a7d2885ec3133d6aa84fa376ea0933f226c0",
+        "size": 1437,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "runtime/policies/README.md",
+        "sha256": "f001dff0cebea2f839e976c961332ecb0d42667510a3ad3d11d78824224feb31",
+        "size": 116,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime/schemas/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime/scripts/README.md",
+        "sha256": "398687b545d738b0a4f16f700c5c59d3b8eb8190aaaf2ba1ffe41ebaad00cfe7",
+        "size": 80,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime/templates/README.md",
+        "sha256": "7c6f365b71063b2811a805a9ab1a09148cb2752beb5991ed92813c05fc848a81",
+        "size": 82,
+        "candidate_roles": []
+      },
+      {
+        "path": "runtime-parity.yaml",
+        "sha256": "1bb846966ad48f099cf81b7c0365c859de71b4b79e1aee7d78fca9b7c1a58523",
+        "size": 702,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "955cfcd003ad4cc89ec8fbdf79d7f400b71196eca425c2731f2a4469bde5705e",
+        "size": 1274,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "67ddef3ab4b3152706561ca6026f3b79ce3e103a1bc110ce3350735ac093274b",
+        "size": 1957,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/eval-case.schema.json",
+        "sha256": "50a190b3937b6c873c77129d42a5647acca113107259dba563c669bab7a3e1c4",
+        "size": 903,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/test-manifest.schema.json",
+        "sha256": "0e74474089121692e539575a50db6ac24e70687a02821cb4c1f898af37068480",
+        "size": 809,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "0055a17a21bca953ffe80e69ddfe131f40c5868a351ca768738cc8fd1305200f",
+        "size": 1943,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "24853ba7c79122f8e0364085adffff4a82ed4311f3615a6ee925891a02a7a65d",
+        "size": 1943,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "699b7261c1d56dfc4fd51ae23e04b0cb767e4676ade8fa8f8bc7a0a69e6cb389",
+        "size": 85834,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/compile_canonical_skills.py",
+        "sha256": "0f81bcdcf8579ceea864224ac3262141f8f70747521d5accb058f1cfe7ade825",
+        "size": 2191,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/canonical_skill_sources.py",
+        "sha256": "4d9d0c17ca9cbbe86367254aa0c9da8eb4a6111c7fac2751b3e0c3667c0fa4a9",
+        "size": 5698,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/engine_package.py",
+        "sha256": "5de660816236cf4dab7d5688f886ee90017d7ad756db9e0c261e5376d2598a79",
+        "size": 3385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_model.py",
+        "sha256": "875ba961f8840437f01736abb74b414baf3aa96ce376cf6953381a3f4ac617f7",
+        "size": 18918,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lib/project_resource_audit.py",
+        "sha256": "5356e814d8aa4a9480b619c05316e0641c403d534744138ccdef704ad18f8ba0",
+        "size": 1333,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/lint_gpt_project.py",
+        "sha256": "49cec2c21fc958491ecb83eb4249e4d50f6c7b7a97bb2df5f95e7adccb48ba49",
+        "size": 12245,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/project_hygiene.py",
+        "sha256": "ab93db92266f2c5076956032b7725e08a8fa6886bdc48855d65395c0ace3a68a",
+        "size": 3983,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_distributions.py",
+        "sha256": "5c7d2d0d7d7f03aa85e280255248ed6b9b80edbd328edb8a12f951d5eb89fe2b",
+        "size": 26413,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_generated_delivery.py",
+        "sha256": "5d4944d9c82b76494168ac8f5fba3b5eea941ef2fc0f443ca43d010b92abd511",
+        "size": 13322,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_portable_skills.py",
+        "sha256": "35a67fe7852625b122e212cad6435ed7453d4428e13102da6c6d3ec4fc406290",
+        "size": 4490,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "skills/fortsattning/SKILL.md",
+        "sha256": "f71e845fdc14e3b01e11a17102fcc58c287c8851346c3cd636fb9ff0ca05b3d0",
+        "size": 1222,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/fortsattning/source/instructions.md",
+        "sha256": "7870f5d883df0c7463deb0db5507239a3a66b1fc0d945177b9db74d1a7ba8215",
+        "size": 720,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/ideutveckling-och-planering/SKILL.md",
+        "sha256": "ccc21fd8950303bbc0785fbb760d2233df9ed43c0204b206052c1b9929567650",
+        "size": 1307,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/ideutveckling-och-planering/source/instructions.md",
+        "sha256": "530619891e629232d8920f4e59df96f1f5b792f3b621c797227ad907cf26a6f6",
+        "size": 211,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/novellskrivande/SKILL.md",
+        "sha256": "383d739f47ffb5daa0329d6ca06998aedc03cb40fdaf81be955248eb4f9f5758",
+        "size": 1375,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/novellskrivande/source/instructions.md",
+        "sha256": "21ec3728d73926d1f22859afd5e49c1d7757eddbad565800cdd3a624b8b2939e",
+        "size": 862,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/revision/SKILL.md",
+        "sha256": "ade07560096f47d9749e27fe3f2f7881d6ade6473f77d0c9fdb39ef32f7b6046",
+        "size": 1269,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/revision/source/instructions.md",
+        "sha256": "2fb7b70d360038297c79ba817ac230c19395e0d639d9b742e1c18e01c5c09146",
+        "size": 749,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "templates/README.claude-plugin.md.tpl",
+        "sha256": "3a418e20ca9b0a8ab957932d880fbcf2fe262acd6dccb4f948746c64ed2a648e",
+        "size": 735,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.claude.md.tpl",
+        "sha256": "063f6dbd7eb78ca18c4f086a1e11dde226b60a0c4b33ee42ba0a920fc9a4237d",
+        "size": 847,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.opencode.md.tpl",
+        "sha256": "e363fb4a16066895ea31c429b8be98769adc877a01958041ff68d8f8cc9d7271",
+        "size": 1680,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.plugin.md.tpl",
+        "sha256": "19f8612425f986a2369ac8179d3ecad9a35edf57bafc193a4237aefb62a9740e",
+        "size": 1608,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/audience-scenarios.md",
+        "sha256": "3c9faeeb5f6481e5ae95ab26df44f09084680c0b58b9ceaa83cc7774ef3b6166",
+        "size": 2607,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/brief-scenarios.md",
+        "sha256": "2dbc600976461817a567a77562e0de90f8f7b6643c7d4313f811c04dd6912aef",
+        "size": 1962,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/literary-quality-scenarios.md",
+        "sha256": "88616c10a0d4d78b72bd430480810f7876d57570a46c7b36980b32330ab87e15",
+        "size": 3128,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/model-robustness/explicit-constraint.yaml",
+        "sha256": "03170f645ffbed17b06414a55238de92a14eac9df2d453ae62f0c3e761b2b5bd",
+        "size": 540,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/minimal-brief.yaml",
+        "sha256": "2c715aaa382bfdae7fd767da75d456b58350beb15e3e7e49910e1f5beb159397",
+        "size": 486,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/originality.yaml",
+        "sha256": "f4eb0fc89289976699fcac4dcacbd91adce1903e5b86faf828662836ebd8a8fa",
+        "size": 456,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/model-robustness/revision-scope.yaml",
+        "sha256": "11d7a02b0c999cdc5a653a3e3f84d284a6661b78917f26ee1cda80ed58e2f81a",
+        "size": 437,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/originality-continuity-scenarios.md",
+        "sha256": "75c1d1f93307ae33c475c072f1ca42ff07720b2cbacf58bb7bbf2a89d7cac541",
+        "size": 3274,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/test-manifest.yaml",
+        "sha256": "80538cc0162664fa74a1531d3b9795ba35abc504dbe662e631f5f0c7d6cb5dbc",
+        "size": 388,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_modular_distribution_archives.py",
+        "sha256": "2cae8d12a66d0e1aad807341ffa5a8d7f5bf1c722b67a6d3c1d7e258b380ef0d",
+        "size": 2414,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/test_project.py",
+        "sha256": "67d0435cb3228a667ec324d6997be3b5aa217939fff170b2a0d9c287ccf28ba8",
+        "size": 13722,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/writing-partner-scenarios.md",
+        "sha256": "950121048e6d364fd2ef5416a924be90448aae9957aca44e9748ee02b0451123",
+        "size": 2287,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/templates/COMPATIBILITY.md.tpl",
+        "sha256": "213075314a6a690fc18b9c1d7bba6b3abfd9f4ad9998f23a36d0fa7bcc5dc205",
+        "size": 185,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/templates/README.custom-gpt.md.tpl",
+        "sha256": "2f3339da00a427a8da8af905989bba43321b1a230e44cdf10d19172012a2fc71",
+        "size": 635,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/templates/START-HERE.chat.md.tpl",
+        "sha256": "f446120c824d29f182c7e130ed5da9f5f20fead7e732f3a7dd48530054ad14a0",
+        "size": 789,
+        "candidate_roles": []
+      },
+      {
+        "path": "tooling/templates/capabilities.md.tpl",
+        "sha256": "2dd451d6de684c5e61d9b521818fd5ccd67ab8fb35c4f0f51a421eb4e18125f0",
+        "size": 666,
+        "candidate_roles": []
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "canonical/instructions.md",
+        "skills/fortsattning/SKILL.md",
+        "skills/fortsattning/source/instructions.md",
+        "skills/ideutveckling-och-planering/SKILL.md",
+        "skills/ideutveckling-och-planering/source/instructions.md",
+        "skills/novellskrivande/SKILL.md",
+        "skills/novellskrivande/source/instructions.md",
+        "skills/revision/SKILL.md",
+        "skills/revision/source/instructions.md"
+      ],
+      "knowledge_candidate": [
+        "docs/development-plan.md",
+        "docs/migration-to-gpt-byggaren-1.6.13.md",
+        "docs/skills/skill-decomposition-1.6.16.md",
+        "docs/skills/skill-decomposition.md",
+        "knowledge/KNOWLEDGE.md"
+      ],
+      "script_candidate": [
+        "scripts/build_distributions.py",
+        "scripts/compile_canonical_skills.py",
+        "scripts/lib/canonical_skill_sources.py",
+        "scripts/lib/engine_package.py",
+        "scripts/lib/project_model.py",
+        "scripts/lib/project_resource_audit.py",
+        "scripts/lint_gpt_project.py",
+        "scripts/project_hygiene.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_generated_delivery.py",
+        "scripts/validate_portable_skills.py",
+        "tests/test_modular_distribution_archives.py",
+        "tests/test_project.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "canonical/assembly.json",
+        "gpt-project.yaml",
+        "project-status.yaml",
+        "runtime-parity.yaml",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/eval-case.schema.json",
+        "schemas/test-manifest.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/workspace-state-contract.schema.json",
+        "tests/model-robustness/explicit-constraint.yaml",
+        "tests/model-robustness/minimal-brief.yaml",
+        "tests/model-robustness/originality.yaml",
+        "tests/model-robustness/revision-scope.yaml",
+        "tests/test-manifest.yaml"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "review_required",
+    "missing_documents": [],
+    "possible_stale_versions": [
+      {
+        "file": "README.md",
+        "mentioned_versions": [
+          "1.6.17"
+        ]
+      },
+      {
+        "file": "PROJECT.md",
+        "mentioned_versions": [
+          "1.6.13",
+          "1.6.17"
+        ]
+      },
+      {
+        "file": "STATUS.md",
+        "mentioned_versions": [
+          "1.6.16",
+          "1.6.17"
+        ]
+      },
+      {
+        "file": "docs/development-plan.md",
+        "mentioned_versions": [
+          "1.2.1",
+          "1.5.0"
+        ]
+      }
+    ],
+    "ci_references_to_reconcile": [
+      "STATUS.md"
+    ],
+    "legacy_validator_candidates": [],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [
+      {
+        "file": "docs/migration-to-gpt-byggaren-1.6.13.md",
+        "open_items": [
+          "Inventera samtliga källfiler och tester; ta baslinjeresultat före ändring.",
+          "Kör originalmotorns legacy-inventering och migrationsverktyg på arbetskopia. Behandla `manual_review` separat.",
+          "Anpassa projektunik `gpt-project.yaml` till det fullständiga v1.6.13-kontraktet. `build_system.runtime_targets` måste vara en **mapping** med `chat`, `plugin`, `claude_project`, `claude_skills`, `opencode`, var och en med builder/runtime_key/runtime_id/artifact_type/filename_pattern. `build_system.targets` ska inkludera `project` och alla fem.",
+          "Behåll eventuellt legacy Custom GPT-material som referens, men sätt `runtime.custom_gpt.enabled: false` och ta bort Custom GPT från aktiva byggen. Dokumentera denna medvetna förändring.",
+          "Beskriv Novellskaparens egna färdigheter i `docs/skills/skill-decomposition.md`; återanvänd inte GPT Byggarens projektspecifika färdigheter.",
+          "Installera *medföljande* `distribution-engine/` genom `install_distribution_engine.py` först när projektkontraktet klarar installationskraven; ersätt inte projektspecifika resurser.",
+          "Migrera lokal lint, byggning, validering och GitHub Actions till kanonisk motor. Använd GitHub Actions för CI i stället för extern körmiljö.",
+          "Uppdatera projektstatus, READMEs, utvecklingsplan och release-workflow i samma ändring.",
+          "Lägg till regressionstester som särskilt kontrollerar målgruppsanpassning, kontinuitet, revision och originalitet.",
+          "Kör lint, tester, fem distributionsbyggen, leveransvalidering, parity och reproducerbarhetskontroll.",
+          "Bygg sex artefakter: projekt-ZIP och separata Chat, Plugin, Claude Projects, Claude Skills och OpenCode. Kontrollera namn, filstruktur och SHA256.",
+          "Uppdatera `project-status.yaml` till `release: ready` **endast** efter godkända verifieringar."
+        ]
+      }
+    ],
+    "unresolved_status_claims": [],
+    "files_deleted": [],
+    "documentation_modified": true,
+    "required_actions": [],
+    "final_review": "pass; 57 original files preserved"
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "completed"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "completed"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "completed"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "local_verified_pending_github_and_host"
+    }
+  ],
+  "next_step": {
+    "id": "release",
+    "title": "Granska migreringen och kör GitHub CI; hosttester och release återstår"
+  },
+  "local_verification": {
+    "canonical_selftest": "pass",
+    "canonical_lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "regressions_passed": 33,
+    "archive_count": 7,
+    "checksums": "pass",
+    "reproducibility": "pass",
+    "hygiene": "pass",
+    "original_files_preserved": 57,
+    "canonical_behavior_unchanged": true,
+    "github_ci": "not_run",
+    "host_tests": "not_run",
+    "model_evals": "not_run"
+  }
+}

@@ -442,4 +442,4 @@ GPT Byggaren ska då läsa faktisk projektstatus och utföra nästa lämpliga st
 
 ## Nästa steg enligt nuvarande status
 
-Samtliga steg 1–12 är genomförda och verifierade. Projektet är i förvaltningsläge efter migreringen till GPT Byggaren 1.5.0.
+Historiska steg 1–12 kvarstår. Aktuell migration till GPT Byggaren 1.7.1 dokumenteras i migration-to-gpt-byggaren-1.7.1.md; sex aktiva distributionsmål plus projektpaket. GitHub CI och värdtester återstår.

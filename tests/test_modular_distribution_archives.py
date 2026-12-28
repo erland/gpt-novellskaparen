@@ -26,7 +26,7 @@ def test_all_distribution_archives_use_canonical_skill_bodies():
         assert source.endswith("/source/instructions.md"), source
         bodies[skill["id"]] = (ROOT / source).read_text(encoding="utf-8").strip()
         assert bodies[skill["id"]]
-    for target in ("plugin", "claude-skills"):
+    for target in ("plugin", "claude-skills", "claude-plugin"):
         archive = ROOT / "dist" / f"novellskaparen-{target}-{VERSION}.zip"
         assert archive.is_file(), archive
         with zipfile.ZipFile(archive) as z:
