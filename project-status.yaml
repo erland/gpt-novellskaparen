@@ -2,6 +2,7 @@ schema_version: 1
 project:
   id: novellskaparen
   name: Novellskaparen
+  version: 1.3.0
 plan:
   path: docs/development-plan.md
   total_steps: 12
@@ -10,45 +11,52 @@ progress:
   current_step: 12
   last_completed_step: 12
   completed_steps:
-    - 1
-    - 2
-    - 3
-    - 4
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
-    - 11
-    - 12
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
   skipped_steps: []
   inserted_steps:
-    - 9
-    - 10
-    - 11
+  - 9
+  - 10
+  - 11
 state:
   overall: in_progress
   blocking_issues: []
-  warnings: []
+  warnings:
+  - Host- och modelltester samt GitHub CI/release återstår.
 validation:
   last_result: pass
-  details: GitHub Actions run 38291643015 passerade originalmotor v1.6.17, modular_skills, exakt canonical assembly, lint, regressionstester, sex ZIP-artefakter med SHA-256 och ZIP-integritet samt reproducerbarhetskontroll.
+  details: Lokal originalmotor-selftest, lint 0/0, assembly, 33 regressionstester,
+    sex runtimeformat och projekt-ZIP, SHA-256, reproducerbar byggning och leveransvalidering
+    passerade. Värdtester ej körda.
 project_hygiene:
   last_result: pass
+  details: Samtliga 57 ursprungliga filer finns kvar; inga canonical beteendefiler
+    ändrade.
 release:
   state: pending
-  note: Migration till 1.6.17 bygger projekt-ZIP och fem distributioner; faktisk GitHub Release och hostspecifika runtimeprov återstår.
+  note: Föreslagen version 1.3.0; release styrs av tagg.
 next_step:
   recommended: verify_final_ci
-  title: Slutverifiering 1.6.17
-  reason: Kontrollera CI efter dokumentationsändring och sex ZIP-filers struktur, checksummor samt hostspecifik runtime vid senare tillfälle.
+  title: Granska migreringen och kör GitHub CI
+  reason: Hostprov och release återstår.
 resume:
   supported: true
   required_files:
-    - gpt-project.yaml
-    - project-status.yaml
-    - docs/development-plan.md
-    - STATUS.md
-    - PROJECT.md
-  human_readable_status: Pågående ren migrering från main till GPT Byggaren 1.6.17 på PR #5; ej mergad, release- och hosttester återstår.
+  - gpt-project.yaml
+  - project-status.yaml
+  - docs/development-plan.md
+  - STATUS.md
+  - PROJECT.md
+  human_readable_status: Migreringskopia till GPT Byggaren 1.7.1; GitHub main oförändrad.
+delivery:
+  mode: github

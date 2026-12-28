@@ -201,7 +201,7 @@ def test_custom_gpt_starters_are_builder_ready():
 
 def test_step7_build_logic_contains_runtime_profiles_and_real_parity_report():
     cfg = __import__("yaml").safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
-    assert set(cfg["build_system"]["runtime_targets"]) == {"chat", "plugin", "claude_project", "claude_skills", "opencode"}
+    assert set(cfg["build_system"]["runtime_targets"]) == {"chat", "plugin", "claude_project", "claude_skills", "claude_plugin", "opencode"}
     assert cfg["runtime"]["custom_gpt"]["enabled"] is False
 
 
@@ -209,14 +209,14 @@ def test_build_is_clean_versioned_and_reproducible_by_contract():
     cfg = __import__("yaml").safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
     assert cfg["build_system"]["deterministic_zip"] is True
     assert cfg["build_system"]["checksums"] == "sha256"
-    assert set(cfg["build_system"]["targets"]) == {"project", "chat", "plugin", "claude_project", "claude_skills", "opencode"}
+    assert set(cfg["build_system"]["targets"]) == {"project", "chat", "plugin", "claude_project", "claude_skills", "claude_plugin", "opencode"}
 
 
 def test_release_workflow_uses_release_tag_and_explicit_artifacts():
     text = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     assert "github.event.release.tag_name" in text
     assert "gh release upload" in text
-    for target in ("project", "chat", "plugin", "claude_project", "claude_skills", "opencode"):
+    for target in ("project", "chat", "plugin", "claude_project", "claude_skills", "claude_plugin", "opencode"):
         assert target in text
     assert "custom-gpt" not in text
 
@@ -241,7 +241,7 @@ def test_gpt_builder_15_contracts_are_declared():
 def test_peer_runtime_assessment_is_explicit():
     cfg = __import__("yaml").safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
     candidates = {item["runtime_id"]: item for item in cfg["analysis"]["runtime"]["candidates"]}
-    expected = {"chatgpt_chat", "openai_plugin", "claude_project", "claude_skills", "opencode"}
+    expected = {"chatgpt_chat", "openai_plugin", "claude_project", "claude_skills", "claude_plugin", "opencode"}
     assert set(candidates) == expected
     assert all(item["activate_by_default"] is True for item in candidates.values())
     assert cfg["runtime"]["custom_gpt"]["enabled"] is False
@@ -290,14 +290,14 @@ def test_claude_build_and_validation_are_wired_into_ci():
     cfg = __import__("yaml").safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
     ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert {"claude_project", "claude_skills"}.issubset(cfg["build_system"]["runtime_targets"])
-    assert "--targets project,chat,plugin,claude_project,claude_skills,opencode" in ci
+    assert "--targets project,chat,plugin,claude_project,claude_skills,claude_plugin,opencode" in ci
 
 
-def test_runtime_parity_model_covers_five_registered_runtimes():
+def test_runtime_parity_model_covers_six_registered_runtimes():
     yaml = __import__("yaml")
     cfg = yaml.safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
     parity = yaml.safe_load((ROOT / "runtime-parity.yaml").read_text(encoding="utf-8"))
-    expected = {"chatgpt_chat", "openai_plugin", "claude_project", "claude_skills", "opencode"}
+    expected = {"chatgpt_chat", "openai_plugin", "claude_project", "claude_skills", "claude_plugin", "opencode"}
     assert set(cfg["runtime_parity"]["registered_runtimes"]) == expected
     assert set(parity["registered_runtimes"]) == expected
     assert set(cfg["runtime_parity"]["compared_categories"]) == {"behavior", "capability", "artifact", "workspace_state", "tool"}
@@ -308,7 +308,7 @@ def test_runtime_parity_model_covers_five_registered_runtimes():
 def test_active_distributions_embed_runtime_contracts():
     cfg = __import__("yaml").safe_load((ROOT / "gpt-project.yaml").read_text(encoding="utf-8"))
     targets = cfg["build_system"]["runtime_targets"]
-    for name in ("chat", "plugin", "claude_project", "claude_skills", "opencode"):
+    for name in ("chat", "plugin", "claude_project", "claude_skills", "claude_plugin", "opencode"):
         assert all(targets[name].get(k) for k in ("builder", "runtime_id", "runtime_key", "artifact_type", "filename_pattern"))
     assert (ROOT / "canonical/instructions.md").is_file()
 
@@ -318,7 +318,7 @@ def test_ci_and_release_enforce_runtime_parity_and_readiness():
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     for text in (ci, release):
         assert "validate_distributions.py" in text
-        assert "--targets project,chat,plugin,claude_project,claude_skills,opencode" in text
+        assert "--targets project,chat,plugin,claude_project,claude_skills,claude_plugin,opencode" in text
 
 
 def test_legacy_validator_scripts_are_not_used():
@@ -344,8 +344,8 @@ def test_final_documentation_matches_active_runtime_model():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     status = (ROOT / "STATUS.md").read_text(encoding="utf-8")
     for text in (project, readme):
-        for marker in ("Chat", "Plugin", "Claude Project", "Claude Skills", "OpenCode", "v1.6.17"):
+        for marker in ("Chat", "Plugin", "Claude Project", "Claude Skills", "OpenCode", "v1.7.1"):
             assert marker in text
         assert "Custom GPT och Claude Projects byggs som aktiva" not in text
-    assert "Migrering till GPT Byggaren v1.6.17" in status
+    assert "Migrering till GPT Byggaren v1.7.1" in status
     assert "Projektet är i **förvaltningsläge**. PR:n kan mergeas." not in status
